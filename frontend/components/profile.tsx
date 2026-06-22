@@ -1,5 +1,6 @@
 "use client";
 
+//해당 페이지는 아무 기능 없음. 그냥 프론트만 있음
 export default function MyProfile() {
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-white p-6">

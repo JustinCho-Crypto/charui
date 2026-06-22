@@ -27,7 +27,7 @@ const CATEGORIES = [
   },
 ];
 
-export default function DonatePage() {
+export default function DonatePage() { // donate page 기본 구성
   const currentAccount = useCurrentAccount();
   const { mutate: signAndExecute, isPending } = useSignAndExecuteTransaction();
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null);
@@ -54,6 +54,8 @@ export default function DonatePage() {
       const tx = new Transaction();
       const [splitCoin] = tx.splitCoins(tx.gas, [tx.pure.u64(amountInMist)]);
 
+
+      // 1. Vault 생성 및 입금
       tx.moveCall({
         target:
           "0xce7eb03f1cbd42ad482f003610cd6423dd143d3be56109da2f06d2a36dfe74c6::Vault::create_vault",
@@ -65,6 +67,7 @@ export default function DonatePage() {
         ],
       });
 
+      // 2. NFT 생성 및 전송
       tx.moveCall({
         target:
           "0xf1acfc8f6ae44c241f504502c389436a66a6377b3f25d9979c29c8a94bb42674::nft::generate_and_transfer_nft",
@@ -99,6 +102,7 @@ export default function DonatePage() {
         ],
       });
 
+      // 3. Donation 초기화 및 실행
       tx.moveCall({
         target:
           "0xaecfc3aa16b9cdb2adf6e611aeddea3ada25a859f3541a5f061f9083854b4580::donate::init_donation",

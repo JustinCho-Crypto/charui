@@ -19,7 +19,7 @@ export default function Home() {
   }, [currentAccount, role]);
 
   const tabButtonStyle = (active: boolean) =>
-    `px-4 py-2 rounded-md text-sm font-semibold transition 
+    `px-4 py-3 rounded-md text-sm font-semibold transition 
      ${active ? "bg-blue-100 text-blue-800 ring-2 ring-blue-400" : "bg-gray-100 text-gray-600 hover:bg-gray-200"}`;
 
   return (
@@ -67,10 +67,9 @@ export default function Home() {
             </div>
 
             {/* 오른쪽 - For Sponsor */}
-            <div className="flex items-center gap-6">
-              <div className="flex items-start gap-4">
+            <div className="flex items-center gap-4">
                 <div className="text-xs font-bold text-gray-600">For Sponsor</div>
-                <div className="flex gap-2">
+                <div className="flex gap-4">
                   <button
                     onClick={() => setActiveTab("donate")}
                     className={tabButtonStyle(activeTab === "donate")}
@@ -85,9 +84,10 @@ export default function Home() {
                   </button>
                 </div>
               </div>
-              <ConnectButton />
+              <div className="ml-auto">
+                <ConnectButton />
+              </div>
             </div>
-          </div>
 
           {/* 본문 탭 콘텐츠 */}
           <div className="p-6">

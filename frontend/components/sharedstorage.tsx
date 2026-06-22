@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-// ✅ 샘플 데이터 (실제 데이터는 API에서 가져올 예정)
+// ✅ 샘플 데이터 (실제 데이터는 API에서 가져올 예정), 현재도 하드코딩이며 아무 기능 없음
 const mockFolders = [
   {
     id: "1",
